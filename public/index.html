@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>共绘一格 · 线稿与涂色</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4ecdc'/%3E%3Cpath d='M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8z' fill='%23df5f5f'/%3E%3Cpath d='M17 17h7v7h-7z' fill='%234a90d9'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▦</span>
+      <div>
+        <h1>共绘一格</h1>
+        <p class="sub">线稿师补线，涂色员铺色，同一张画稿同时进行。</p>
+      </div>
+    </div>
+    <div class="sync" id="sync" data-state="ok">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="syncText">正在载入…</span>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <aside class="panel" aria-label="工具与调色板">
+      <section class="block">
+        <h2>工具</h2>
+        <div class="tools" role="radiogroup" aria-label="选择工具">
+          <button class="tool is-active" id="toolLine" type="button" role="radio" aria-checked="true">
+            <span class="tool-icon" aria-hidden="true">✎</span>
+            <span><strong>画线 / 擦线</strong><small>沿相邻格的公共边拖动</small></span>
+          </button>
+          <button class="tool" id="toolFill" type="button" role="radio" aria-checked="false">
+            <span class="tool-icon" aria-hidden="true">◍</span>
+            <span><strong>上色</strong><small>接通的一片一起铺色</small></span>
+          </button>
+        </div>
+        <p class="tool-hint" id="toolHint">从一条公共边的位置起手；该处已有线时就是擦线，没有线时就是画线。拖动可以连续补线。</p>
+      </section>
+
+      <section class="block">
+        <h2>调色板</h2>
+        <div class="palette" id="palette" role="listbox" aria-label="调色板"></div>
+        <p class="tool-hint" id="paletteHint">给全空白的区域上色时，使用这里选中的颜色。</p>
+      </section>
+
+      <section class="pending" id="pending" hidden aria-live="polite">
+        <div class="pending-head">
+          <span class="pending-kicker">待定色</span>
+          <span class="pending-size" id="pendingSize"></span>
+        </div>
+        <p class="pending-note" id="pendingNote" hidden></p>
+        <p class="pending-label" id="pendingLabel"></p>
+        <div class="pending-options" id="pendingOptions"></div>
+        <div class="pending-actions">
+          <button class="primary" id="confirmFill" type="button">确认上色</button>
+          <button class="ghost" id="cancelFill" type="button">放弃</button>
+        </div>
+      </section>
+
+      <details class="block rules">
+        <summary>规则说明</summary>
+        <ul>
+          <li>点一格上色时，从该格沿上下左右、不跨线能到达的格子会一起铺上所选颜色。</li>
+          <li>线条改动后，每一片沿用片内格子原有的底色；空白不算一种颜色。</li>
+          <li>一片里有多种底色时，会列出候选色，等涂色员定色再铺。</li>
+          <li>定色前若这片被线条分开，各片只继承自己那部分的底色。</li>
+          <li>提交时若所点区域的范围或候选色已变，会显示现状让你重选；改动只在别处时照常上色。</li>
+        </ul>
+      </details>
+
+      <button class="reset" id="resetBoard" type="button">清空并重开画稿</button>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="board" aria-label="共用方格画稿"></canvas>
+        <div class="stage-empty" id="stageEmpty">正在载入画稿…</div>
+      </div>
+      <div class="stage-foot">
+        <span id="boardMeta">—</span>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <span>两个窗口同时打开，就是两个人的共用画稿页。</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

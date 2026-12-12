@@ -1,0 +1,14 @@
+{
+  "name": "shared-canvas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "线稿师与涂色员共用的方格画稿页",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
